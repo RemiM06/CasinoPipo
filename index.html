@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>CasinoPipo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; overflow: hidden; }
+
+    /* Le canvas occupe tout l'écran */
+    #renderCanvas {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      touch-action: none; /* Nécessaire pour le Pointer Lock sur mobile/tablette */
+    }
+
+    /* Overlay d'instruction affiché tant que le Pointer Lock n'est pas actif */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      color: #f0d080;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      gap: 0.6rem;
+      z-index: 10;
+      pointer-events: none; /* On laisse les clics passer au canvas */
+      transition: opacity 0.4s;
+    }
+    #overlay.hidden { opacity: 0; }
+    #overlay h1 { font-size: 2.8rem; color: #ffd700; margin-bottom: 0.4rem; }
+    #overlay p  { font-size: 1rem; color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <canvas id="renderCanvas"></canvas>
+
+  <!-- Overlay : invite le joueur à cliquer pour verrouiller la souris -->
+  <div id="overlay">
+    <h1>♠ CasinoPipo ♠</h1>
+    <span>Cliquez pour jouer</span>
+    <p>ZQSD — Se déplacer &nbsp;|&nbsp; Souris — Regarder &nbsp;|&nbsp; Échap — Quitter</p>
+  </div>
+
+  <!--
+    BabylonJS chargé en script classique (UMD global).
+    Le script principal est un module ES6 natif.
+  -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script type="module" src="src/main.js"></script>
+
+</body>
+</html>
